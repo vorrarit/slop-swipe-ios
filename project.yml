@@ -1,0 +1,79 @@
+name: SlopSwipeKeyboard
+options:
+  bundleIdPrefix: com.bitfactory
+  deploymentTarget: { iOS: "16.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+packages:
+  SwipeCore:
+    path: SwipeCore
+targets:
+  SlopSwipeKeyboard:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: SwipeCore
+      - target: SlopSwipeKeyboardExtension
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.bitfactory.slopswipekeyboard]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Slop Swipe Keyboard
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bitfactory.slopswipekeyboard
+        GENERATE_INFOPLIST_FILE: NO
+  SlopSwipeKeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+      - path: Resources/dict_th.tsv
+        buildPhase: resources
+      - path: Resources/dict_en.tsv
+        buildPhase: resources
+    dependencies:
+      - package: SwipeCore
+    entitlements:
+      path: Keyboard/Keyboard.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.bitfactory.slopswipekeyboard]
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Slop Swipe Keyboard
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: th
+            RequestsOpenAccess: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bitfactory.slopswipekeyboard.keyboard
+        GENERATE_INFOPLIST_FILE: NO
+  SlopSwipeKeyboardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: SlopSwipeKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bitfactory.slopswipekeyboard.uitests
+        GENERATE_INFOPLIST_FILE: YES
